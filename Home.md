@@ -21,3 +21,7 @@ export default function Counter() {
 Chocola handles the compilation for you, outputting a fully functional web app with vanilla JavaScript—no extra libraries needed.
 
 Next, you’ll learn how to set up a Chocola project and start baking your own sweet web apps.
+
+
+### Next
+**[Getting Started](https://github.com/sad-gabi/chocola/wiki/Getting-Started)**
