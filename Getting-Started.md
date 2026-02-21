@@ -81,4 +81,4 @@ For now, let's write something like this:
 
 ---
 
-Now you’re all set! Run node `chocola.server.js` to see your app in the browser. Next, we’ll create your first Chocola component and make it interactive.
+Now you’re all set! Run node `chocola.server.js` to see your app in the browser. Next, we’ll learn how Chocola components work.
