@@ -96,4 +96,4 @@ function RUNTIME(self, ctx) {
 **[Getting Started](https://github.com/sad-gabi/chocola/wiki/Getting-Started)**
 
 ### Next
-**[]()**
+**[Using Components](https://github.com/sad-gabi/chocola/wiki/Using-Components)**
