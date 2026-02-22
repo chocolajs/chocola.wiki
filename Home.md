@@ -24,4 +24,4 @@ Next, you’ll learn how to set up a Chocola project and start baking your own s
 
 
 ### Next
-**[Getting Started](https://github.com/sad-gabi/chocola/wiki/Getting-Started)**
+**[Getting Started](https://github.com/sad-gabi/chocola/wiki/1.-Getting-Started)**
