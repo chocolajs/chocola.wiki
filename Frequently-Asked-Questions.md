@@ -12,7 +12,7 @@ Once that's in place, `node chocola.server.js` gets you a live-reloading browser
 
 For more info, see the **[Getting Started](https://github.com/sad-gabi/chocola/wiki/1.-Getting-Started)** docs page.
 
-### Why does my HTML needs an <app> tag?
+### Why does my HTML need an `<app>` tag?
 
 The `<app>` element is the landing zone where Chocola drops all your compiled components. Think of it as the stage — Chocola won't know where to put anything without it. Everything outside `<app>` (like your <head> or a nav bar) is left completely alone.
 
@@ -21,7 +21,7 @@ The elements outside `<app>` can be a persistent static layout if you want it to
 
 ## Components
 
-### What does a component actually looks like?
+### What does a component actually look like?
 
 A component is just a JavaScript file that exports a function returning an object with up to three keys: `body` (your HTML), `styles` (your CSS), and `script` (your logic). Only `body` is required — the other two are optional.
 
@@ -85,7 +85,7 @@ Two options, depending on what you need. The `if` attribute hides the element vi
 <div del-if={shouldRemove}>Gone completely</div>
 ```
 
-### Can I use JavaScripts expressions directly in in my HTML?
+### Can I use JavaScript expressions directly in my HTML?
 
 ```html
 <h1>{title ?? "Untitled"}</h1>
