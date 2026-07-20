@@ -26,11 +26,11 @@ The elements outside `<app>` can be a persistent static layout if you want it to
 A component is just a JavaScript file that exports a function returning an object with up to three keys: `body` (your HTML), `styles` (your CSS), and `script` (your logic). Only `body` is required — the other two are optional.
 
 ```js
-import HTML from "./html/card.html";
-import CSS  from "./css/card.css";
+import body from "./html/card.html";
+import styles from "./css/card.css";
 
 export default function Card() {
-  return { body: HTML, styles: CSS };
+  return { body, styles };
 }
 ```
 
@@ -38,20 +38,22 @@ export default function Card() {
 
 Use the component's filename as an HTML tag, written in PascalCase. So a file called `UserCard.js` becomes `<UserCard></UserCard>` in your HTML. Chocola replaces that tag with the component's rendered output at compile time.
 
-> Component names must be PascalCase (first letter capitalized). Lowercase tags are treated as regular HTML elements.
+> Component names must be PascalCase (first letter capitalized).
 
 ### Can a component render content passed into it from the outside?
 
-Yes — put a `<SLOT></SLOT>` element in your component's HTML template. Whatever you write between the component's opening and closing tags in the parent gets rendered in that spot.
+Yes — put a `<slot>` element in your component's HTML template. Whatever you write between the component's opening and closing tags in the parent gets rendered in that spot.
 
 ```html
 <!-- component template -->
 <div class="card">
-  <SLOT></SLOT>
+  <slot></slot>
 </div>
 
 <!-- usage -->
-<Card><p>Hello from the parent</p></Card>
+<Card>
+  <p>Hello from the parent</p>
+ </Card>
 ```
 
 
@@ -67,11 +69,9 @@ Add attributes to the component tag — those become props. Strings go in plain,
 
 Inside the component's `script`, you get to those values through the `ctx` object: `ctx.label`, `ctx.start`, and so on.
 
-### How does state and reactivity work?
+### How do state and reactivity work?
 
-State lives on the `ctx` object. When you use `${variableName}` (with a dollar sign) in your HTML template, Chocola watches that value and updates the DOM automatically whenever it changes. Just mutate `ctx` from anywhere in your script and the page reflects it instantly — no manual DOM updates needed.
-
-> Use `{var}` for values that are set once at render. Use `${var}` for values that can change over time.
+Reactivity and state will be added in Chocola 3. As of now, manually update contents via components' `RUNTIME()` function and global scripts.
 
 
 ## Templates & Logic
@@ -86,6 +86,8 @@ Two options, depending on what you need. The `if` attribute hides the element vi
 ```
 
 ### Can I use JavaScript expressions directly in my HTML?
+
+Yes, you can. It looks something like this:
 
 ```html
 <h1>{title ?? "Untitled"}</h1>
@@ -102,13 +104,13 @@ No. CSS you import into a component is automatically scoped to that component �
 
 ### What if I want styles that apply to the whole site?
 
-Link a stylesheet the normal way in your `src/index.html` `<head>`. Those styles will apply globally. When a component has a scoped rule that conflicts with a global one, the scoped style wins inside that component.
+Link a stylesheet the normal way in your `src/index.html` `<head>`. Those styles will apply globally. When a component has a scoped rule that conflicts with a global one, the scoped style prevails inside that component.
 
 ## The Script / Runtime
 
 ### When does my component's script run?
 
-Once, right after the component has been rendered into the DOM. It's the right place to attach event listeners, kick off fetches, set up timers, or anything else that needs the HTML to already be there.
+Once, right after the component has been rendered into the DOM. It's the right place to attach event listeners, kick off fetches, set up timers, or anything else that needs the HTML to be there already.
 
 ### What are `self` and `ctx`, and why do they matter?
 
