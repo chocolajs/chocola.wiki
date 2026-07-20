@@ -1,3 +1,5 @@
+> WARNING: This wiki contains features that will be added in the future. These features will be marked with their version inside parentheses. i.e. (V2)
+
 Chocola is a web framework designed for simplicity and modularity. It lets you build components by compiling JS modules into HTML templates, CSS, and JS logic, keeping your projects clean and optimized.
 ```js
 import HTML from "./html/counter.html";
