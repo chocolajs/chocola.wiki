@@ -119,6 +119,7 @@ Chocola 2 will replace the Modular Components with Single File Components (SFC),
 ```
 
 ---
+
 **Next:[text](url)**
+
 **Previous: [text](url)**
----
