@@ -24,4 +24,4 @@ Chocola handles the compilation for you, outputting a fully functional web app w
 
 ---
 
-**Next: [Getting started](url)**
+**Next: [Getting started](https://github.com/sad-gabi/chocola/wiki/Getting-started)**
