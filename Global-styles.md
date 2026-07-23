@@ -15,3 +15,9 @@ Global styles are applied site-wide. Include them in your HTML `<head>` using a 
 ### Interaction with Scoped Styles
 
 Scoped styles can override global styles for the elements inside a component, but you can also reference global CSS if needed.
+
+---
+
+**Next: [text](url)**
+
+**Previous: [text](url)**
