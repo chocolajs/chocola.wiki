@@ -12,8 +12,8 @@
 
 ### **&#8195;[Basic markup](https://github.com/sad-gabi/chocola/wiki/Basic-markup)**
 ### **&#8195;[if={foo}](url)**
-### **&#8195;[<void>](url)**
-### **&#8195;[<slot>](url)**
+### **&#8195;[\<void>](url)**
+### **&#8195;[\<slot>](url)**
 
 ## Styling
 
