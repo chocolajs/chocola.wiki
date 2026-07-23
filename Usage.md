@@ -61,6 +61,7 @@ After Chocola compiles the app:
 The component renders with the provided prop values.
 
 ---
+
 **Next:[text](url)**
+
 **Previous: [text](url)**
----
