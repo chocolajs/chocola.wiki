@@ -54,3 +54,9 @@ export default function Button() {
 - Always manipulate elements inside `self` to prevent conflicts when multiple instances of a component are rendered.
 - Use `ctx` to pass dynamic data or props from the parent component or HTML attributes.
 - Avoid manipulating the global `document` directly inside component scripts.
+
+---
+
+**Next: [text](url)**
+
+**Previous: [text](url)**
