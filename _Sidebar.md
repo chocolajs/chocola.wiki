@@ -1,4 +1,4 @@
 # Introduction
 
-### [Overview](https://github.com/sad-gabi/chocola/wiki/Overview)
-### **Getting started**
+### &#8195;[Overview](https://github.com/sad-gabi/chocola/wiki/Overview)
+### &#8195;Getting started
