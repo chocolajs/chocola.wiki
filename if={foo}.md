@@ -24,3 +24,9 @@ You can chain multiple conditions by placing `elif` and `else` directives on sib
 ```
 
 > Inline expressions are fully supported: `<div if="{temperature > 30}">It's hot!</div>`
+
+---
+
+**Next: [text](url)**
+
+**Previous: [text](url)**
