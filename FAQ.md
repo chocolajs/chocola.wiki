@@ -107,9 +107,3 @@ Once, right after the component has been rendered into the DOM. It's the right p
 
 - `self` is the root DOM node of your component instance. Always use `self.querySelector()` instead of `document.querySelector()` to avoid bugs when multiple instances of the same component exist.
 - `ctx` is where your props and state live. You can read props from it, write new state to it, and set default values: `function RUNTIME(self, ctx = { count: 0 })`.
-
----
-
-**Next: [text](url)**
-
-**Previous: [text](url)**
