@@ -93,4 +93,4 @@ Now you're all set! Run `node chocola.server.js` to see your app in the browser.
 
 **Next: [Fundamentals](https://github.com/sad-gabi/chocola/wiki/Fundamentals)**
 
-**Previus: [Overview](https://github.com/sad-gabi/chocola/wiki/Overview)**
+**Previous: [Overview](https://github.com/sad-gabi/chocola/wiki/Overview)**
