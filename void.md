@@ -7,9 +7,3 @@ The `<void>` element acts as a functional wrapper that is never rendered in the 
   <p>Here is your content.</p>
 </void>
 ```
-
----
-
-**Next: [text](url)**
-
-**Previous: [text](url)**
