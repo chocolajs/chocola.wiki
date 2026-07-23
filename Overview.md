@@ -21,7 +21,3 @@ export default function Counter() {
 ```
 
 Chocola handles the compilation for you, outputting a fully functional web app with vanilla JavaScript — no extra libraries needed.
-
----
-
-**Next: [Getting started](https://github.com/sad-gabi/chocola/wiki/Getting-started)**
