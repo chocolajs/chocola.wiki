@@ -40,3 +40,9 @@ To apply styles to your root element, use `:root` as a placeholder selector:
 ```
 
 > Scoped styles automatically take priority over global styles inside the component.
+
+---
+
+**Next: [text](url)**
+
+**Previous: [text](url)**
