@@ -28,3 +28,9 @@ You can insert JS expressions or props directly into HTML with `{}` bindings.
 ```
 
 > TIP: To write literal curly braces (`{`, `}`), use their HTML entities, such as `&#123;` and `&#125;`.
+
+---
+
+**Next: [text](url)**
+
+**Previous: [text](url)**
