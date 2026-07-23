@@ -7,9 +7,3 @@ node chocola.server.js
 ```
 
 This starts a local server and automatically reloads the app whenever you make changes. You only need to think about doing a manual build when you're getting ready to deploy.
-
----
-
-**Next: [text](url)**
-
-**Previous: [text](url)**
