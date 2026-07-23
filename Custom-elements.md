@@ -12,9 +12,3 @@ You can use HTML custom elements just like in regular HTML.
 
 <my-element>This is a custom HTML element</my-element>
 ```
-
----
-
-**Next: [text](url)**
-
-**Previous: [text](url)**
