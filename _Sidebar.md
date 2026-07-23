@@ -4,7 +4,7 @@
 
 _{ 01 Introduction }_
 
-**Overview**
+**[Overview](https://github.com/sad-gabi/chocola/wiki/Overview)**
 
 **Getting started**
 
