@@ -62,6 +62,6 @@ The component renders with the provided prop values.
 
 ---
 
-**Next:[text](url)**
+**Next: [text](url)**
 
 **Previous: [text](url)**
