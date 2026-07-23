@@ -2,7 +2,7 @@
 
 ---
 
-**`{ 01 Introduction }`**
+_{ 01 Introduction }_
 
 **Overview**
 
