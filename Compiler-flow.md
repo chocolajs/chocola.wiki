@@ -1,6 +1,8 @@
-# Entry Point
+## Entry Point
 
-**`index.js`** — the public API. Exports `app.build(rootDir, srcDir)` which delegates to `compiler/index.js`.
+**`chocola/compiler`** — the public API. Import `{ app }` from `"chocola/compiler"` and call `app.build(rootDir)`, which delegates to `compiler/index.js`.
+
+**`chocola/dev`** — the dev server API. Import `{ dev }` from `"chocola/dev"` and call `dev.server(rootDir)`.
 
 ## Compilation Pipeline
 
@@ -14,13 +16,14 @@
 | `outDir` | `"dist"` | Output directory |
 | `libDir` | `"lib"` | Components directory (inside `srcDir`) |
 | `emptyOutDir` | `true` | Whether to clean output before build |
+| `assetImport` | `"legacy"` | Asset import mode (`"legacy"` or `"static"`) |
 
 `resolvePaths()` resolves absolute paths for `outDir`, `src`, and `components`.
 
 ### 2. Setup (`compiler/index.js`)
 
 - Clears output directory if `emptyOutDir` is enabled
-- Loads the source index file (`index.html` or `.choco` from `srcDir`)
+- Loads the source index file (`index.html` from `srcDir`)
 - Discovers and loads all components from `src/lib/`
 
 ### 3. Component Discovery (`compiler/pipeline.js`)
@@ -37,7 +40,7 @@
 
 - Creates a JSDOM instance from the index file
 - Validates an `<app>` root element exists
-- Extracts all child elements inside `<app>` for component processing
+- Extracts all descendant elements inside `<app>` for component processing
 - Extracts `<link>` elements (stylesheets, icons) for asset processing
 
 ### 5. Component Processing (`compiler/component-processor.js`)
@@ -46,7 +49,7 @@ For each element inside `<app>`:
 
 1. **Match** — checks if tag name corresponds to a loaded component
 2. **Context** — extracts attributes as context (`ctx.*`)
-3. **Chain validation** — validates `if`/`elif`/`else`/`del-if` structure on both slot content and component body separately before slot replacement, throwing with `file:line` on violation
+3. **Chain validation** — validates `if`/`elif`/`else`/`del-if` structure on both slot content and component body separately before slot replacement, throwing with file location on violation
 4. **Template** — renders component body via JSDOM fragment
 5. **Slots** — replaces `<slot>` elements with the original inner HTML
 6. **Attribute interpolation** — evaluates `{expr}` in attributes using `with(ctx)`
@@ -92,13 +95,12 @@ Wraps all runtime chunks in `DOMContentLoaded` and writes to `run-<random>.js`.
 ## Data Flow Diagram
 
 ```
-index.js
-  └─ compiler/index.js
-       ├─ config.js          → loadConfig + resolvePaths
-       ├─ pipeline.js        → getComponents, getSrcIndex, processStylesheet, processIcons, copyResources
-       ├─ dom-processor.js   → createDOM, validateAppContainer, getAppElements, serializeDOM, writeHTMLOutput, appendRuntimeScript
-       ├─ component-processor.js → validateChainStructure, processAllComponents, processComponentElement, scopeCss
-       └─ runtime-generator.js → generateRuntimeScript
+compiler/index.js
+  ├─ config.js          → loadConfig + resolvePaths
+  ├─ pipeline.js        → getComponents, getSrcIndex, processStylesheet, processIcons, copyResources
+  ├─ dom-processor.js   → createDOM, validateAppContainer, getAppElements, serializeDOM, writeHTMLOutput, appendRuntimeScript
+  ├─ component-processor.js → validateChainStructure, processAllComponents, processComponentElement, scopeCss
+  └─ runtime-generator.js → generateRuntimeScript
 ```
 
 ## Key Concepts
@@ -107,5 +109,5 @@ index.js
 - **Asset inlining**: `.html`/`.css` imports in components are inlined at build time via `loadWithAssets`
 - **CSS Scoping**: Component styles are scoped by rewriting selectors under a unique CSS class ID. Both root and descendant matching via dual selectors (AND + descendant).
 - **Runtime scripts**: Components with dynamic behavior get a unique ID and a runtime call that re-attaches event listeners/effects on page load
-- **Conditional chains**: `if`/`del-if`/`elif`/`else` form sibling chains tracked per-parent; validated structurally before rendering with `file:line` error reporting
+- **Conditional chains**: `if`/`del-if`/`elif`/`else` form sibling chains tracked per-parent; validated structurally before rendering with file location (line included when the error is within the same source file)
 - **Void elements**: `<void>` acts as a transparent wrapper that never renders itself; useful for conditional rendering without extra DOM nodes
