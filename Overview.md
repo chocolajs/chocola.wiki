@@ -1,4 +1,4 @@
-> The `2.0.0-next.4` pre-release is now available on npm, introducing **Single-File Components** as `.html` files.
+> The `2.0.0-next.7` pre-release is now available on NPM, including **Single-File Components** and an **imperative API**.
 >
 > If interested in trying it out, use `npm i chocola@next` to get the latest Chocola 2 pre-release and read the **[documentation](https://github.com/sad-gabi/chocola/tree/main/documentation)** included in the code for up-to-date info.
 
