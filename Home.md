@@ -7,6 +7,6 @@
 
 ---
 
-**[Visit the website](https://chocolaframework.web.app/)**
+**[Visit the website](https://chocolajs.dev/)**
 
 **[See the Docs](https://github.com/sad-gabi/chocola/wiki/Overview)**
